@@ -1,18 +1,14 @@
 /*
  * This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
- *
  * Copyright (c) OreCruncher
- *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
- *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -32,51 +28,52 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 @SideOnly(Side.CLIENT)
 public class PendingSound {
-	private final Object location;
-	private final String soundName;
-	private final float volume;
-	private final float pitch;
-	private final IOptions options;
-	private final long timeToPlay;
-	private final long maximum;
 
-	public PendingSound(final Object location, final String soundName, final float volume, final float pitch,
-			final IOptions options, final long timeToPlay, final long maximum) {
-		this.location = location;
-		this.soundName = soundName;
-		this.volume = volume;
-		this.pitch = pitch;
-		this.options = options;
+    private final Object location;
+    private final String soundName;
+    private final float volume;
+    private final float pitch;
+    private final IOptions options;
+    private final long timeToPlay;
+    private final long maximum;
 
-		this.timeToPlay = timeToPlay;
-		this.maximum = maximum;
-	}
+    public PendingSound(final Object location, final String soundName, final float volume, final float pitch,
+        final IOptions options, final long timeToPlay, final long maximum) {
+        this.location = location;
+        this.soundName = soundName;
+        this.volume = volume;
+        this.pitch = pitch;
+        this.options = options;
 
-	/**
-	 * Play the sound stored in this pending sound.
-	 *
-	 * @param player
-	 */
-	public void playSound(final ISoundPlayer player) {
-		player.playSound(this.location, this.soundName, this.volume, this.pitch, this.options);
-	}
+        this.timeToPlay = timeToPlay;
+        this.maximum = maximum;
+    }
 
-	/**
-	 * Returns the time after which this sound plays.
-	 *
-	 * @return
-	 */
-	public long getTimeToPlay() {
-		return this.timeToPlay;
-	}
+    /**
+     * Play the sound stored in this pending sound.
+     *
+     * @param player
+     */
+    public void playSound(final ISoundPlayer player) {
+        player.playSound(this.location, this.soundName, this.volume, this.pitch, this.options);
+    }
 
-	/**
-	 * Get the maximum delay of this sound, for threshold purposes. If the value is
-	 * negative, the sound will not be skippable.
-	 *
-	 * @return
-	 */
-	public long getMaximumBase() {
-		return this.maximum;
-	}
+    /**
+     * Returns the time after which this sound plays.
+     *
+     * @return
+     */
+    public long getTimeToPlay() {
+        return this.timeToPlay;
+    }
+
+    /**
+     * Get the maximum delay of this sound, for threshold purposes. If the value is
+     * negative, the sound will not be skippable.
+     *
+     * @return
+     */
+    public long getMaximumBase() {
+        return this.maximum;
+    }
 }

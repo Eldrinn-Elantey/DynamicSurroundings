@@ -1,17 +1,14 @@
-/* This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
- *
+/*
+ * This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
  * Copyright (c) OreCruncher
- *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
- *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -41,49 +38,45 @@ import paulscode.sound.SoundSystemConfig;
 @SideOnly(Side.CLIENT)
 class Emitter {
 
-	protected static final Random RANDOM = new XorShiftRandom();
+    protected static final Random RANDOM = new XorShiftRandom();
 
-	protected final SoundEffect effect;
-	protected PlayerSound activeSound;
+    protected final SoundEffect effect;
+    protected PlayerSound activeSound;
 
-	protected int repeatDelay = 0;
+    protected int repeatDelay = 0;
 
-	public Emitter(final SoundEffect sound) {
-		this.effect = sound;
-	}
+    public Emitter(final SoundEffect sound) {
+        this.effect = sound;
+    }
 
-	public void update() {
+    public void update() {
 
-		// If the volume is turned off don't send
-		// down a sound.
-		if (SoundSystemConfig.getMasterGain() <= 0)
-			return;
+        // If the volume is turned off don't send
+        // down a sound.
+        if (SoundSystemConfig.getMasterGain() <= 0) return;
 
-		if (this.activeSound == null) {
-			this.activeSound = new PlayerSound(this.effect);
-		} else if (SoundManager.isSoundPlaying(this.activeSound)) {
-			return;
-		}
+        if (this.activeSound == null) {
+            this.activeSound = new PlayerSound(this.effect);
+        } else if (SoundManager.isSoundPlaying(this.activeSound)) {
+            return;
+        }
 
-		try {
-			SoundManager.playSound(this.activeSound);
-		} catch (final Throwable t) {
-			ModLog.error("Unable to play sound", t);
-			;
-		}
-	}
+        try {
+            SoundManager.playSound(this.activeSound);
+        } catch (final Throwable t) {
+            ModLog.error("Unable to play sound", t);;
+        }
+    }
 
-	public void setVolume(final float volume) {
-		if (this.activeSound != null)
-			this.activeSound.setVolume(volume);
-	}
+    public void setVolume(final float volume) {
+        if (this.activeSound != null) this.activeSound.setVolume(volume);
+    }
 
-	public float getVolume() {
-		return this.activeSound != null ? this.activeSound.getVolume() : 0.0F;
-	}
+    public float getVolume() {
+        return this.activeSound != null ? this.activeSound.getVolume() : 0.0F;
+    }
 
-	public void fade() {
-		if (this.activeSound != null)
-			this.activeSound.fadeAway();
-	}
+    public void fade() {
+        if (this.activeSound != null) this.activeSound.fadeAway();
+    }
 }

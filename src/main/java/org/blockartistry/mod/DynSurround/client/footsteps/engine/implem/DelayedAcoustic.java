@@ -1,18 +1,14 @@
 /*
  * This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
- *
  * Copyright (c) OreCruncher
- *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
- *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -32,30 +28,30 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class DelayedAcoustic extends BasicAcoustic implements IOptions {
 
-	protected long delayMin = 0;
-	protected long delayMax = 0;
+    protected long delayMin = 0;
+    protected long delayMax = 0;
 
-	public DelayedAcoustic() {
-		super();
+    public DelayedAcoustic() {
+        super();
 
-		this.outputOptions = this;
-	}
+        this.outputOptions = this;
+    }
 
-	@Override
-	public boolean hasOption(final Option option) {
-		return option == Option.DELAY_MIN || option == Option.DELAY_MAX;
-	}
+    @Override
+    public boolean hasOption(final Option option) {
+        return option == Option.DELAY_MIN || option == Option.DELAY_MAX;
+    }
 
-	@Override
-	public Object getOption(final Option option) {
-		return option == Option.DELAY_MIN ? this.delayMin : option == Option.DELAY_MAX ? this.delayMax : null;
-	}
+    @Override
+    public Object getOption(final Option option) {
+        return option == Option.DELAY_MIN ? this.delayMin : option == Option.DELAY_MAX ? this.delayMax : null;
+    }
 
-	public void setDelayMin(final long delay) {
-		this.delayMin = delay;
-	}
+    public void setDelayMin(final long delay) {
+        this.delayMin = delay;
+    }
 
-	public void setDelayMax(final long delay) {
-		this.delayMax = delay;
-	}
+    public void setDelayMax(final long delay) {
+        this.delayMax = delay;
+    }
 }

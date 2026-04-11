@@ -1,18 +1,14 @@
 /*
  * This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
- *
  * Copyright (c) OreCruncher
- *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
- *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -38,51 +34,53 @@ import org.objectweb.asm.tree.MethodNode;
  */
 public class SoundPlayFlush extends Transmorgrifier {
 
-	public SoundPlayFlush() {
-		super("net.minecraft.client.audio.SoundManager");
-	}
+    public SoundPlayFlush() {
+        super("net.minecraft.client.audio.SoundManager");
+    }
 
-	@Override
-	public String name() {
-		return "SoundManager playSound flush";
-	}
+    @Override
+    public String name() {
+        return "SoundManager playSound flush";
+    }
 
-	@Override
-	public boolean transmorgrify(final ClassNode cn) {
-		final String names[] = { "playSound", "func_148611_c" };
-		final String sig = "(Lnet/minecraft/client/audio/ISound;)V";
+    @Override
+    public boolean transmorgrify(final ClassNode cn) {
+        final String names[] = { "playSound", "func_148611_c" };
+        final String sig = "(Lnet/minecraft/client/audio/ISound;)V";
 
-		final MethodNode m = findMethod(cn, sig, names);
-		if (m != null) {
-			logMethod(Transformer.log(), m, "Found!");
+        final MethodNode m = findMethod(cn, sig, names);
+        if (m != null) {
+            logMethod(Transformer.log(), m, "Found!");
 
-			final String owner = "org/blockartistry/mod/DynSurround/client/sound/SoundManager";
-			final String targetName = "flushSound";
-			final String sig1 = "()V";
+            final String owner = "org/blockartistry/mod/DynSurround/client/sound/SoundManager";
+            final String targetName = "flushSound";
+            final String sig1 = "()V";
 
-			final InsnList list = new InsnList();
-			list.add(new MethodInsnNode(Opcodes.INVOKESTATIC, owner, targetName, sig1, false));
+            final InsnList list = new InsnList();
+            list.add(new MethodInsnNode(Opcodes.INVOKESTATIC, owner, targetName, sig1, false));
 
-			for (final Iterator<?> iterator = m.instructions.iterator(); iterator.hasNext();) {
-				final AbstractInsnNode insn = (AbstractInsnNode) iterator.next();
-				if (insn instanceof MethodInsnNode) {
-					final MethodInsnNode mn = (MethodInsnNode) insn;
-					if (mn.owner.equals("net/minecraft/client/audio/SoundManager$SoundSystemStarterThread")
-							&& mn.name.equals("play")) {
-						m.instructions.insert(insn, list);
-						return true;
-					}
-				}
-			}
+            for (final Iterator<?> iterator = m.instructions.iterator(); iterator.hasNext();) {
+                final AbstractInsnNode insn = (AbstractInsnNode) iterator.next();
+                if (insn instanceof MethodInsnNode) {
+                    final MethodInsnNode mn = (MethodInsnNode) insn;
+                    if (mn.owner.equals("net/minecraft/client/audio/SoundManager$SoundSystemStarterThread")
+                        && mn.name.equals("play")) {
+                        m.instructions.insert(insn, list);
+                        return true;
+                    }
+                }
+            }
 
-			return false;
-		} else {
-			Transformer.log().error("Unable to locate method {}{}", names[0], sig);
-		}
+            return false;
+        } else {
+            Transformer.log()
+                .error("Unable to locate method {}{}", names[0], sig);
+        }
 
-		Transformer.log().info("Unable to patch [{}]!", getClassName());
+        Transformer.log()
+            .info("Unable to patch [{}]!", getClassName());
 
-		return false;
-	}
+        return false;
+    }
 
 }

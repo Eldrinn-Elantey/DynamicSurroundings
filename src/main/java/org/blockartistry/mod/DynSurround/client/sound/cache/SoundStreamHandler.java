@@ -1,17 +1,14 @@
-/* This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
- *
+/*
+ * This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
  * Copyright (c) OreCruncher
- *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
- *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -30,34 +27,35 @@ import java.net.URLStreamHandler;
 
 import javax.annotation.Nonnull;
 
+import net.minecraft.util.ResourceLocation;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.minecraft.util.ResourceLocation;
 
 @SideOnly(Side.CLIENT)
 public class SoundStreamHandler extends URLStreamHandler {
 
-	protected final ResourceLocation resource;
-	protected URLConnection connection;
+    protected final ResourceLocation resource;
+    protected URLConnection connection;
 
-	public SoundStreamHandler(@Nonnull final ResourceLocation resource) {
-		this.resource = resource;
-	}
+    public SoundStreamHandler(@Nonnull final ResourceLocation resource) {
+        this.resource = resource;
+    }
 
-	protected URLConnection createConnection(@Nonnull final URL url) {
-		return new ResourceURLConnection(url, this.resource);
-	}
+    protected URLConnection createConnection(@Nonnull final URL url) {
+        return new ResourceURLConnection(url, this.resource);
+    }
 
-	@Override
-	protected URLConnection openConnection(@Nonnull final URL url) throws IOException {
-		if (this.connection == null)
-			this.connection = createConnection(url);
-		return this.connection;
-	}
+    @Override
+    protected URLConnection openConnection(@Nonnull final URL url) throws IOException {
+        if (this.connection == null) this.connection = createConnection(url);
+        return this.connection;
+    }
 
-	public String getSpec() {
-		return String.format("%s:%s:%s",
-				new Object[] { "mcsounddomain", this.resource.getResourceDomain(), this.resource.getResourcePath() });
-	}
+    public String getSpec() {
+        return String.format(
+            "%s:%s:%s",
+            new Object[] { "mcsounddomain", this.resource.getResourceDomain(), this.resource.getResourcePath() });
+    }
 
 }

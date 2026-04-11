@@ -1,18 +1,14 @@
 /*
  * This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
- *
  * Copyright (c) OreCruncher
- *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
- *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -38,41 +34,42 @@ import org.objectweb.asm.tree.VarInsnNode;
 
 public class PatchWorld extends Transmorgrifier {
 
-	public PatchWorld() {
-		super("net.minecraft.world.World");
-	}
+    public PatchWorld() {
+        super("net.minecraft.world.World");
+    }
 
-	@Override
-	public String name() {
-		return "updateWeatherBody";
-	}
+    @Override
+    public String name() {
+        return "updateWeatherBody";
+    }
 
-	@Override
-	public boolean isEnabled() {
-		return !ModOptions.disableWeatherEffects;
-	}
+    @Override
+    public boolean isEnabled() {
+        return !ModOptions.disableWeatherEffects;
+    }
 
-	@Override
-	public boolean transmorgrify(final ClassNode cn) {
+    @Override
+    public boolean transmorgrify(final ClassNode cn) {
 
-		final MethodNode m = findMethod(cn, "()V", "updateWeatherBody");
-		if (m != null) {
-			final InsnList list = new InsnList();
-			list.add(new VarInsnNode(ALOAD, 0));
+        final MethodNode m = findMethod(cn, "()V", "updateWeatherBody");
+        if (m != null) {
+            final InsnList list = new InsnList();
+            list.add(new VarInsnNode(ALOAD, 0));
 
-			final String owner = "org/blockartistry/mod/DynSurround/server/WorldHandler";
-			final String targetName = "updateWeatherBody";
-			final String sig = "(Lnet/minecraft/world/World;)V";
+            final String owner = "org/blockartistry/mod/DynSurround/server/WorldHandler";
+            final String targetName = "updateWeatherBody";
+            final String sig = "(Lnet/minecraft/world/World;)V";
 
-			list.add(new MethodInsnNode(INVOKESTATIC, owner, targetName, sig, false));
-			list.add(new InsnNode(RETURN));
-			m.instructions.insertBefore(m.instructions.getFirst(), list);
-			return true;
-		}
+            list.add(new MethodInsnNode(INVOKESTATIC, owner, targetName, sig, false));
+            list.add(new InsnNode(RETURN));
+            m.instructions.insertBefore(m.instructions.getFirst(), list);
+            return true;
+        }
 
-		Transformer.log().info("Unable to patch [net.minecraft.world.World]!");
+        Transformer.log()
+            .info("Unable to patch [net.minecraft.world.World]!");
 
-		return false;
-	}
+        return false;
+    }
 
 }

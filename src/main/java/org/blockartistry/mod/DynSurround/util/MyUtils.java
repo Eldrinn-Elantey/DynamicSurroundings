@@ -1,17 +1,14 @@
-/* This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
- *
+/*
+ * This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
  * Copyright (c) OreCruncher
- *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
- *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -23,38 +20,38 @@
 
 package org.blockartistry.mod.DynSurround.util;
 
-import org.apache.commons.lang3.StringUtils;
-
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.Vec3;
 
+import org.apache.commons.lang3.StringUtils;
+
 public final class MyUtils {
 
-	private static final int[] EMPTY = {};
+    private static final int[] EMPTY = {};
 
-	private MyUtils() {
-	}
+    private MyUtils() {}
 
-	public static int[] splitToInts(final String str, final char splitChar) {
+    public static int[] splitToInts(final String str, final char splitChar) {
 
-		final String[] tokens = StringUtils.split(str, splitChar);
-		if (tokens == null || tokens.length == 0)
-			return EMPTY;
+        final String[] tokens = StringUtils.split(str, splitChar);
+        if (tokens == null || tokens.length == 0) return EMPTY;
 
-		final int[] result = new int[tokens.length];
-		for (int i = 0; i < tokens.length; i++) {
-			result[i] = Integer.parseInt(tokens[i]);
-		}
+        final int[] result = new int[tokens.length];
+        for (int i = 0; i < tokens.length; i++) {
+            result[i] = Integer.parseInt(tokens[i]);
+        }
 
-		return result;
-	}
+        return result;
+    }
 
-	public static long currentTimeMillis() {
-		return System.nanoTime() / 1000000L;
-	}
+    public static long currentTimeMillis() {
+        return System.nanoTime() / 1000000L;
+    }
 
-	public static Vec3 getCenter(final AxisAlignedBB box) {
-		return Vec3.createVectorHelper(box.minX + (box.maxX - box.minX) * 0.5D, box.minY + (box.maxY - box.minY) * 0.5D,
-				box.minZ + (box.maxZ - box.minZ) * 0.5D);
-	}
+    public static Vec3 getCenter(final AxisAlignedBB box) {
+        return Vec3.createVectorHelper(
+            box.minX + (box.maxX - box.minX) * 0.5D,
+            box.minY + (box.maxY - box.minY) * 0.5D,
+            box.minZ + (box.maxZ - box.minZ) * 0.5D);
+    }
 }

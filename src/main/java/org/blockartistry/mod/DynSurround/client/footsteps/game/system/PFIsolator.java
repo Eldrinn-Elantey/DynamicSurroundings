@@ -1,18 +1,14 @@
 /*
  * This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
- *
  * Copyright (c) OreCruncher
- *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
- *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -42,120 +38,118 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 @SideOnly(Side.CLIENT)
 public class PFIsolator implements IIsolator, IVariatorSettable, IGeneratorSettable {
-	private ILibrary acoustics;
-	private ISolver solver;
-	private IBlockMap blockMap;
-	private IPrimitiveMap primitiveMap;
-	private ISoundPlayer soundPlayer;
-	private IDefaultStepPlayer defaultStepPlayer;
 
-	private IVariator VAR;
+    private ILibrary acoustics;
+    private ISolver solver;
+    private IBlockMap blockMap;
+    private IPrimitiveMap primitiveMap;
+    private ISoundPlayer soundPlayer;
+    private IDefaultStepPlayer defaultStepPlayer;
 
-	private IGenerator generator;
+    private IVariator VAR;
 
-	public PFIsolator() {
-	}
+    private IGenerator generator;
 
-	@Override
-	public void onFrame() {
-		if (this.generator == null)
-			return;
+    public PFIsolator() {}
 
-		this.generator.generateFootsteps(EnvironState.getPlayer());
-		this.acoustics.think();
-	}
+    @Override
+    public void onFrame() {
+        if (this.generator == null) return;
 
-	//
+        this.generator.generateFootsteps(EnvironState.getPlayer());
+        this.acoustics.think();
+    }
 
-	@Override
-	public ILibrary getAcoustics() {
-		return this.acoustics;
-	}
+    //
 
-	@Override
-	public ISolver getSolver() {
-		return this.solver;
-	}
+    @Override
+    public ILibrary getAcoustics() {
+        return this.acoustics;
+    }
 
-	@Override
-	public IBlockMap getBlockMap() {
-		return this.blockMap;
-	}
+    @Override
+    public ISolver getSolver() {
+        return this.solver;
+    }
 
-	@Override
-	public IPrimitiveMap getPrimitiveMap() {
-		return this.primitiveMap;
-	}
+    @Override
+    public IBlockMap getBlockMap() {
+        return this.blockMap;
+    }
 
-	@Override
-	public ISoundPlayer getSoundPlayer() {
-		return this.soundPlayer;
-	}
+    @Override
+    public IPrimitiveMap getPrimitiveMap() {
+        return this.primitiveMap;
+    }
 
-	@Override
-	public IDefaultStepPlayer getDefaultStepPlayer() {
-		return this.defaultStepPlayer;
-	}
+    @Override
+    public ISoundPlayer getSoundPlayer() {
+        return this.soundPlayer;
+    }
 
-	//
+    @Override
+    public IDefaultStepPlayer getDefaultStepPlayer() {
+        return this.defaultStepPlayer;
+    }
 
-	@Override
-	public void setAcoustics(final ILibrary acoustics) {
-		this.acoustics = acoustics;
-	}
+    //
 
-	@Override
-	public void setSolver(final ISolver solver) {
-		this.solver = solver;
-	}
+    @Override
+    public void setAcoustics(final ILibrary acoustics) {
+        this.acoustics = acoustics;
+    }
 
-	@Override
-	public void setBlockMap(final IBlockMap blockMap) {
-		this.blockMap = blockMap;
-	}
+    @Override
+    public void setSolver(final ISolver solver) {
+        this.solver = solver;
+    }
 
-	@Override
-	public void setPrimitiveMap(final IPrimitiveMap primitiveMap) {
-		this.primitiveMap = primitiveMap;
-	}
+    @Override
+    public void setBlockMap(final IBlockMap blockMap) {
+        this.blockMap = blockMap;
+    }
 
-	@Override
-	public void setSoundPlayer(final ISoundPlayer soundPlayer) {
-		this.soundPlayer = soundPlayer;
-	}
+    @Override
+    public void setPrimitiveMap(final IPrimitiveMap primitiveMap) {
+        this.primitiveMap = primitiveMap;
+    }
 
-	@Override
-	public void setDefaultStepPlayer(final IDefaultStepPlayer defaultStepPlayer) {
-		this.defaultStepPlayer = defaultStepPlayer;
-	}
+    @Override
+    public void setSoundPlayer(final ISoundPlayer soundPlayer) {
+        this.soundPlayer = soundPlayer;
+    }
 
-	//
+    @Override
+    public void setDefaultStepPlayer(final IDefaultStepPlayer defaultStepPlayer) {
+        this.defaultStepPlayer = defaultStepPlayer;
+    }
 
-	@Override
-	public void setVariator(final IVariator var) {
-		this.VAR = var;
-		fixVariator(this.generator);
-	}
+    //
 
-	//
+    @Override
+    public void setVariator(final IVariator var) {
+        this.VAR = var;
+        fixVariator(this.generator);
+    }
 
-	@Override
-	public void setGenerator(final IGenerator generator) {
-		this.generator = generator;
-		fixVariator(this.generator);
-	}
+    //
 
-	/**
-	 * Propagate variators.
-	 *
-	 * @param possiblyAVariator
-	 */
-	private void fixVariator(final Object possiblyAVariator) {
-		if (possiblyAVariator == null)
-			return;
+    @Override
+    public void setGenerator(final IGenerator generator) {
+        this.generator = generator;
+        fixVariator(this.generator);
+    }
 
-		if (possiblyAVariator instanceof IVariatorSettable) {
-			((IVariatorSettable) possiblyAVariator).setVariator(this.VAR);
-		}
-	}
+    /**
+     * Propagate variators.
+     *
+     * @param possiblyAVariator
+     */
+    private void fixVariator(final Object possiblyAVariator) {
+        if (possiblyAVariator == null) return;
+
+        if (possiblyAVariator instanceof IVariatorSettable) {
+            ((IVariatorSettable) possiblyAVariator).setVariator(this.VAR);
+        }
+    }
 }

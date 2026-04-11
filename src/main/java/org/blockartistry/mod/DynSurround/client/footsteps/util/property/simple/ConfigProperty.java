@@ -1,18 +1,14 @@
 /*
  * This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
- *
  * Copyright (c) OreCruncher
- *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
- *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -35,94 +31,88 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 @SideOnly(Side.CLIENT)
 public class ConfigProperty {
-	private Map<String, String> properties;
 
-	public ConfigProperty() {
-		this.properties = new HashMap<String, String>();
-	}
+    private Map<String, String> properties;
 
-	public String getString(final String name) {
-		if (!this.properties.containsKey(name))
-			throw new PropertyMissingException();
+    public ConfigProperty() {
+        this.properties = new HashMap<String, String>();
+    }
 
-		return this.properties.get(name);
-	}
+    public String getString(final String name) {
+        if (!this.properties.containsKey(name)) throw new PropertyMissingException();
 
-	public boolean getBoolean(final String name) {
-		if (!this.properties.containsKey(name))
-			throw new PropertyMissingException();
+        return this.properties.get(name);
+    }
 
-		try {
-			return Boolean.parseBoolean(this.properties.get(name));
-		} catch (final NumberFormatException e) {
-			throw new PropertyTypeException();
-		}
-	}
+    public boolean getBoolean(final String name) {
+        if (!this.properties.containsKey(name)) throw new PropertyMissingException();
 
-	public int getInteger(final String name) {
-		if (!this.properties.containsKey(name))
-			throw new PropertyMissingException();
+        try {
+            return Boolean.parseBoolean(this.properties.get(name));
+        } catch (final NumberFormatException e) {
+            throw new PropertyTypeException();
+        }
+    }
 
-		try {
-			return Integer.parseInt(this.properties.get(name));
-		} catch (final NumberFormatException e) {
-			throw new PropertyTypeException();
-		}
-	}
+    public int getInteger(final String name) {
+        if (!this.properties.containsKey(name)) throw new PropertyMissingException();
 
-	public float getFloat(final String name) {
-		if (!this.properties.containsKey(name))
-			throw new PropertyMissingException();
+        try {
+            return Integer.parseInt(this.properties.get(name));
+        } catch (final NumberFormatException e) {
+            throw new PropertyTypeException();
+        }
+    }
 
-		try {
-			return Float.parseFloat(this.properties.get(name));
-		} catch (final NumberFormatException e) {
-			throw new PropertyTypeException();
-		}
-	}
+    public float getFloat(final String name) {
+        if (!this.properties.containsKey(name)) throw new PropertyMissingException();
 
-	public long getLong(final String name) {
-		if (!this.properties.containsKey(name))
-			throw new PropertyMissingException();
+        try {
+            return Float.parseFloat(this.properties.get(name));
+        } catch (final NumberFormatException e) {
+            throw new PropertyTypeException();
+        }
+    }
 
-		try {
-			return Long.parseLong(this.properties.get(name));
-		} catch (final NumberFormatException e) {
-			throw new PropertyTypeException();
-		}
-	}
+    public long getLong(final String name) {
+        if (!this.properties.containsKey(name)) throw new PropertyMissingException();
 
-	public double getDouble(final String name) {
-		if (!this.properties.containsKey(name))
-			throw new PropertyMissingException();
+        try {
+            return Long.parseLong(this.properties.get(name));
+        } catch (final NumberFormatException e) {
+            throw new PropertyTypeException();
+        }
+    }
 
-		try {
-			return Double.parseDouble(this.properties.get(name));
-		} catch (final NumberFormatException e) {
-			throw new PropertyTypeException();
-		}
-	}
+    public double getDouble(final String name) {
+        if (!this.properties.containsKey(name)) throw new PropertyMissingException();
 
-	public void setProperty(final String name, Object o) {
-		this.properties.put(name, o.toString());
-	}
+        try {
+            return Double.parseDouble(this.properties.get(name));
+        } catch (final NumberFormatException e) {
+            throw new PropertyTypeException();
+        }
+    }
 
-	public Map<String, String> getAllProperties() {
-		return this.properties;
-	}
+    public void setProperty(final String name, Object o) {
+        this.properties.put(name, o.toString());
+    }
 
-	public static ConfigProperty fromStream(final InputStream stream) {
-		final ConfigProperty props = new ConfigProperty();
-		loadStream(props, stream);
-		return props;
-	}
+    public Map<String, String> getAllProperties() {
+        return this.properties;
+    }
 
-	@SuppressWarnings("unchecked")
-	public static boolean loadStream(final ConfigProperty properties, final InputStream stream) {
-		if (stream == null)
-			return false;
-		properties.properties = JsonUtils.load(stream, properties.properties.getClass());
-		return true;
-	}
+    public static ConfigProperty fromStream(final InputStream stream) {
+        final ConfigProperty props = new ConfigProperty();
+        loadStream(props, stream);
+        return props;
+    }
+
+    @SuppressWarnings("unchecked")
+    public static boolean loadStream(final ConfigProperty properties, final InputStream stream) {
+        if (stream == null) return false;
+        properties.properties = JsonUtils.load(stream, properties.properties.getClass());
+        return true;
+    }
 
 }

@@ -1,18 +1,14 @@
 /*
  * This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
- *
  * Copyright (c) OreCruncher
- *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
- *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -26,6 +22,8 @@ package org.blockartistry.mod.DynSurround;
 
 import java.io.File;
 
+import net.minecraftforge.common.config.Configuration;
+
 import org.apache.logging.log4j.LogManager;
 import org.blockartistry.mod.DynSurround.proxy.Proxy;
 
@@ -38,79 +36,88 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
-import net.minecraftforge.common.config.Configuration;
 
-@Mod(modid = Module.MOD_ID, useMetadata = true, dependencies = Module.DEPENDENCIES, version = Module.VERSION, guiFactory = Module.GUI_FACTORY)
+@Mod(
+    modid = Module.MOD_ID,
+    useMetadata = true,
+    dependencies = Module.DEPENDENCIES,
+    version = Module.VERSION,
+    guiFactory = Module.GUI_FACTORY)
 public class Module {
-	public static final String MOD_ID = "dsurround";
-	public static final String MOD_NAME = "Dynamic Surroundings";
-	public static final String VERSION = "@VERSION@";
-	public static final String DEPENDENCIES = "required-after:Forge@[10.13.4.1614,)";
-	public static final String GUI_FACTORY = "org.blockartistry.mod.DynSurround.client.gui.ConfigGuiFactory";
 
-	@Instance(MOD_ID)
-	protected static Module instance;
+    public static final String MOD_ID = "dsurround";
+    public static final String MOD_NAME = "Dynamic Surroundings";
+    public static final String VERSION = Tags.VERSION;
+    public static final String DEPENDENCIES = "required-after:Forge@[10.13.4.1614,)";
+    public static final String GUI_FACTORY = "org.blockartistry.mod.DynSurround.client.gui.ConfigGuiFactory";
 
-	public static Module instance() {
-		return instance;
-	}
+    @Instance(MOD_ID)
+    protected static Module instance;
 
-	@SidedProxy(clientSide = "org.blockartistry.mod.DynSurround.proxy.ProxyClient", serverSide = "org.blockartistry.mod.DynSurround.proxy.Proxy")
-	protected static Proxy proxy;
+    public static Module instance() {
+        return instance;
+    }
 
-	public static Proxy proxy() {
-		return proxy;
-	}
+    @SidedProxy(
+        clientSide = "org.blockartistry.mod.DynSurround.proxy.ProxyClient",
+        serverSide = "org.blockartistry.mod.DynSurround.proxy.Proxy")
+    protected static Proxy proxy;
 
-	protected static Configuration config;
+    public static Proxy proxy() {
+        return proxy;
+    }
 
-	public static Configuration config() {
-		return config;
-	}
+    protected static Configuration config;
 
-	protected static File dataDirectory;
+    public static Configuration config() {
+        return config;
+    }
 
-	public static File dataDirectory() {
-		return dataDirectory;
-	}
+    protected static File dataDirectory;
 
-	public Module() {
-		ModLog.setLogger(LogManager.getLogger(MOD_ID));
-	}
+    public static File dataDirectory() {
+        return dataDirectory;
+    }
 
-	@EventHandler
-	public void preInit(final FMLPreInitializationEvent event) {
+    public Module() {
+        ModLog.setLogger(LogManager.getLogger(MOD_ID));
+    }
 
-		FMLCommonHandler.instance().bus().register(this);
+    @EventHandler
+    public void preInit(final FMLPreInitializationEvent event) {
 
-		// Load up our configuration
-		dataDirectory = new File(event.getModConfigurationDirectory(), Module.MOD_ID);
-		dataDirectory.mkdirs();
-		config = new Configuration(new File(dataDirectory, Module.MOD_ID + ".cfg"));
+        FMLCommonHandler.instance()
+            .bus()
+            .register(this);
 
-		config.load();
-		ModOptions.load(config);
-		config.save();
+        // Load up our configuration
+        dataDirectory = new File(event.getModConfigurationDirectory(), Module.MOD_ID);
+        dataDirectory.mkdirs();
+        config = new Configuration(new File(dataDirectory, Module.MOD_ID + ".cfg"));
 
-		ModLog.DEBUGGING = ModOptions.enableDebugLogging;
+        config.load();
+        ModOptions.load(config);
+        config.save();
 
-		proxy.preInit(event);
-	}
+        ModLog.DEBUGGING = ModOptions.enableDebugLogging;
 
-	@EventHandler
-	public void init(final FMLInitializationEvent event) {
-		proxy.init(event);
-	}
+        proxy.preInit(event);
+    }
 
-	@EventHandler
-	public void postInit(final FMLPostInitializationEvent event) {
-		proxy.postInit(event);
-		config.save();
-	}
+    @EventHandler
+    public void init(final FMLInitializationEvent event) {
+        proxy.init(event);
+    }
 
-	@EventHandler
-	public void serverStarting(final FMLServerStartingEvent event) {
-		proxy.serverStarting(event);
-	}
+    @EventHandler
+    public void postInit(final FMLPostInitializationEvent event) {
+        proxy.postInit(event);
+        config.save();
+    }
+
+    @EventHandler
+    public void serverStarting(final FMLServerStartingEvent event) {
+        proxy.serverStarting(event);
+    }
 
 }

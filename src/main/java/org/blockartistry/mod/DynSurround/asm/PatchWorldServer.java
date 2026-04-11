@@ -1,18 +1,14 @@
 /*
  * This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
- *
  * Copyright (c) OreCruncher
- *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
- *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -38,47 +34,48 @@ import org.objectweb.asm.tree.VarInsnNode;
 
 public class PatchWorldServer extends Transmorgrifier {
 
-	public PatchWorldServer() {
-		super("net.minecraft.world.WorldServer");
-	}
+    public PatchWorldServer() {
+        super("net.minecraft.world.WorldServer");
+    }
 
-	@Override
-	public String name() {
-		return "resetRainAndThunder";
-	}
+    @Override
+    public String name() {
+        return "resetRainAndThunder";
+    }
 
-	@Override
-	public boolean isEnabled() {
-		return !ModOptions.disableWeatherEffects;
-	}
+    @Override
+    public boolean isEnabled() {
+        return !ModOptions.disableWeatherEffects;
+    }
 
-	@Override
-	public boolean transmorgrify(final ClassNode cn) {
+    @Override
+    public boolean transmorgrify(final ClassNode cn) {
 
-		final String names[] = { "func_73051_P", "resetRainAndThunder" };
-		final String sigs = "()V";
+        final String names[] = { "func_73051_P", "resetRainAndThunder" };
+        final String sigs = "()V";
 
-		final MethodNode m = findMethod(cn, sigs, names);
-		if (m != null) {
-			logMethod(Transformer.log(), m, "Found!");
+        final MethodNode m = findMethod(cn, sigs, names);
+        if (m != null) {
+            logMethod(Transformer.log(), m, "Found!");
 
-			m.localVariables = null;
-			final InsnList list = new InsnList();
-			list.add(new VarInsnNode(ALOAD, 0));
+            m.localVariables = null;
+            final InsnList list = new InsnList();
+            list.add(new VarInsnNode(ALOAD, 0));
 
-			final String owner = "org/blockartistry/mod/DynSurround/server/PlayerSleepHandler";
-			final String targetName = "resetRainAndThunder";
-			final String sig = "(Lnet/minecraft/world/WorldServer;)V";
+            final String owner = "org/blockartistry/mod/DynSurround/server/PlayerSleepHandler";
+            final String targetName = "resetRainAndThunder";
+            final String sig = "(Lnet/minecraft/world/WorldServer;)V";
 
-			list.add(new MethodInsnNode(INVOKESTATIC, owner, targetName, sig, false));
-			list.add(new InsnNode(RETURN));
-			m.instructions = list;
-			return true;
-		}
+            list.add(new MethodInsnNode(INVOKESTATIC, owner, targetName, sig, false));
+            list.add(new InsnNode(RETURN));
+            m.instructions = list;
+            return true;
+        }
 
-		Transformer.log().info("Unable to patch [net.minecraft.world.WorldServer]!");
+        Transformer.log()
+            .info("Unable to patch [net.minecraft.world.WorldServer]!");
 
-		return false;
-	}
+        return false;
+    }
 
 }

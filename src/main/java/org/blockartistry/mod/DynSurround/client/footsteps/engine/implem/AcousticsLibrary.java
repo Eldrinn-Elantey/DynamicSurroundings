@@ -1,18 +1,14 @@
 /*
  * This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
- *
  * Copyright (c) OreCruncher
- *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
- *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -42,46 +38,49 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 @SideOnly(Side.CLIENT)
 public abstract class AcousticsLibrary implements ILibrary {
-	private final Map<String, IAcoustic> acoustics = new LinkedHashMap<String, IAcoustic>();
 
-	public AcousticsLibrary() {
-	}
+    private final Map<String, IAcoustic> acoustics = new LinkedHashMap<String, IAcoustic>();
 
-	@Override
-	public void addAcoustic(final INamedAcoustic acoustic) {
-		this.acoustics.put(acoustic.getName(), acoustic);
-	}
+    public AcousticsLibrary() {}
 
-	@Override
-	public void playAcoustic(final Object location, final Association acousticName, final EventType event) {
-		playAcoustic(location, acousticName.getData(), event, null);
-	}
+    @Override
+    public void addAcoustic(final INamedAcoustic acoustic) {
+        this.acoustics.put(acoustic.getName(), acoustic);
+    }
 
-	@Override
-	public void playAcoustic(final Object location, final String acousticName, final EventType event,
-			final IOptions inputOptions) {
-		if (StringUtils.isEmpty(acousticName)) {
-			ModLog.debug("Attempt to play acoustic with no name");
-			return;
-		}
+    @Override
+    public void playAcoustic(final Object location, final Association acousticName, final EventType event) {
+        playAcoustic(location, acousticName.getData(), event, null);
+    }
 
-		final String fragments[] = acousticName.split(",");
-		for (final String fragment : fragments) {
-			final IAcoustic acoustic = this.acoustics.get(fragment);
-			if (acoustic == null) {
-				onAcousticNotFound(location, fragment, event, inputOptions);
-			} else {
-				if (ModLog.DEBUGGING)
-					ModLog.debug("  Playing acoustic " + acousticName + " for event " + event.toString().toUpperCase());
-				acoustic.playSound(mySoundPlayer(), location, event, inputOptions);
-			}
-		}
-	}
+    @Override
+    public void playAcoustic(final Object location, final String acousticName, final EventType event,
+        final IOptions inputOptions) {
+        if (StringUtils.isEmpty(acousticName)) {
+            ModLog.debug("Attempt to play acoustic with no name");
+            return;
+        }
 
-	protected void onAcousticNotFound(final Object location, final String acousticName, final EventType event,
-			final IOptions inputOptions) {
-		ModLog.debug("Tried to play a missing acoustic: " + acousticName);
-	}
+        final String fragments[] = acousticName.split(",");
+        for (final String fragment : fragments) {
+            final IAcoustic acoustic = this.acoustics.get(fragment);
+            if (acoustic == null) {
+                onAcousticNotFound(location, fragment, event, inputOptions);
+            } else {
+                if (ModLog.DEBUGGING) ModLog.debug(
+                    "  Playing acoustic " + acousticName
+                        + " for event "
+                        + event.toString()
+                            .toUpperCase());
+                acoustic.playSound(mySoundPlayer(), location, event, inputOptions);
+            }
+        }
+    }
 
-	protected abstract ISoundPlayer mySoundPlayer();
+    protected void onAcousticNotFound(final Object location, final String acousticName, final EventType event,
+        final IOptions inputOptions) {
+        ModLog.debug("Tried to play a missing acoustic: " + acousticName);
+    }
+
+    protected abstract ISoundPlayer mySoundPlayer();
 }

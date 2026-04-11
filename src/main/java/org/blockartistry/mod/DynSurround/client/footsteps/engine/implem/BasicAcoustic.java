@@ -1,18 +1,14 @@
 /*
  * This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
- *
  * Copyright (c) OreCruncher
- *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
- *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -38,73 +34,72 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 @SideOnly(Side.CLIENT)
 public class BasicAcoustic implements IAcoustic {
-	protected String soundName;
-	protected float volMin = 1f;
-	protected float volMax = 1f;
-	protected float pitchMin = 1f;
-	protected float pitchMax = 1f;
 
-	protected IOptions outputOptions;
+    protected String soundName;
+    protected float volMin = 1f;
+    protected float volMax = 1f;
+    protected float pitchMin = 1f;
+    protected float pitchMax = 1f;
 
-	@Override
-	public void playSound(final ISoundPlayer player, final Object location, final EventType event,
-			final IOptions inputOptions) {
-		// Special case for intentionally empty sounds (as opposed to fall back
-		// sounds)
-		if (StringUtils.isEmpty(this.soundName))
-			return;
+    protected IOptions outputOptions;
 
-		float volume = generateVolume(player.getRNG());
-		float pitch = generatePitch(player.getRNG());
-		if (inputOptions != null) {
-			if (inputOptions.hasOption(Option.GLIDING_VOLUME)) {
-				volume = this.volMin
-						+ (this.volMax - this.volMin) * (Float) inputOptions.getOption(Option.GLIDING_VOLUME);
-			}
-			if (inputOptions.hasOption(Option.GLIDING_PITCH)) {
-				pitch = this.pitchMin
-						+ (this.pitchMax - this.pitchMin) * (Float) inputOptions.getOption(Option.GLIDING_PITCH);
-			}
-		}
+    @Override
+    public void playSound(final ISoundPlayer player, final Object location, final EventType event,
+        final IOptions inputOptions) {
+        // Special case for intentionally empty sounds (as opposed to fall back
+        // sounds)
+        if (StringUtils.isEmpty(this.soundName)) return;
 
-		player.playSound(location, this.soundName, volume, pitch, this.outputOptions);
-	}
+        float volume = generateVolume(player.getRNG());
+        float pitch = generatePitch(player.getRNG());
+        if (inputOptions != null) {
+            if (inputOptions.hasOption(Option.GLIDING_VOLUME)) {
+                volume = this.volMin
+                    + (this.volMax - this.volMin) * (Float) inputOptions.getOption(Option.GLIDING_VOLUME);
+            }
+            if (inputOptions.hasOption(Option.GLIDING_PITCH)) {
+                pitch = this.pitchMin
+                    + (this.pitchMax - this.pitchMin) * (Float) inputOptions.getOption(Option.GLIDING_PITCH);
+            }
+        }
 
-	private float generateVolume(final Random rng) {
-		return randAB(rng, this.volMin, this.volMax);
-	}
+        player.playSound(location, this.soundName, volume, pitch, this.outputOptions);
+    }
 
-	private float generatePitch(final Random rng) {
-		return randAB(rng, this.pitchMin, this.pitchMax);
-	}
+    private float generateVolume(final Random rng) {
+        return randAB(rng, this.volMin, this.volMax);
+    }
 
-	private float randAB(final Random rng, final float a, final float b) {
-		if (a >= b)
-			return a;
+    private float generatePitch(final Random rng) {
+        return randAB(rng, this.pitchMin, this.pitchMax);
+    }
 
-		return a + rng.nextFloat() * (b - a);
-	}
+    private float randAB(final Random rng, final float a, final float b) {
+        if (a >= b) return a;
 
-	//
+        return a + rng.nextFloat() * (b - a);
+    }
 
-	public void setSoundName(final String soundName) {
-		this.soundName = soundName;
-	}
+    //
 
-	public void setVolMin(final float volMin) {
-		this.volMin = volMin;
-	}
+    public void setSoundName(final String soundName) {
+        this.soundName = soundName;
+    }
 
-	public void setVolMax(final float volMax) {
-		this.volMax = volMax;
-	}
+    public void setVolMin(final float volMin) {
+        this.volMin = volMin;
+    }
 
-	public void setPitchMin(final float pitchMin) {
-		this.pitchMin = pitchMin;
-	}
+    public void setVolMax(final float volMax) {
+        this.volMax = volMax;
+    }
 
-	public void setPitchMax(final float pitchMax) {
-		this.pitchMax = pitchMax;
-	}
+    public void setPitchMin(final float pitchMin) {
+        this.pitchMin = pitchMin;
+    }
+
+    public void setPitchMax(final float pitchMax) {
+        this.pitchMax = pitchMax;
+    }
 
 }

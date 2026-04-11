@@ -1,18 +1,14 @@
 /*
  * This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
- *
  * Copyright (c) OreCruncher
- *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
- *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -58,197 +54,219 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 @SideOnly(Side.CLIENT)
 public class AcousticsJsonReader {
-	private final int ENGINEVERSION = 0;
 
-	private String soundRoot;
+    private final int ENGINEVERSION = 0;
 
-	private float default_volMin;
-	private float default_volMax;
-	private float default_pitchMin;
-	private float default_pitchMax;
+    private String soundRoot;
 
-	private final float DIVIDE = 100f;
+    private float default_volMin;
+    private float default_volMax;
+    private float default_pitchMin;
+    private float default_pitchMax;
 
-	public AcousticsJsonReader(String root) {
-		this.soundRoot = root;
-	}
+    private final float DIVIDE = 100f;
 
-	public void parseJSON(final String jasonString, final ILibrary lib) {
-		try {
-			parseJSONUnsafe(jasonString, lib);
-		} catch (final Exception e) {
-			e.printStackTrace();
-		}
-	}
+    public AcousticsJsonReader(String root) {
+        this.soundRoot = root;
+    }
 
-	private void parseJSONUnsafe(final String jsonString, final ILibrary lib) throws JsonParseException {
-		final JsonObject json = new JsonParser().parse(jsonString).getAsJsonObject();
+    public void parseJSON(final String jasonString, final ILibrary lib) {
+        try {
+            parseJSONUnsafe(jasonString, lib);
+        } catch (final Exception e) {
+            e.printStackTrace();
+        }
+    }
 
-		if (!json.get("type").getAsString().equals("library"))
-			throw new JsonParseException("Invalid type: \"library\"");
-		if (json.get("engineversion").getAsInt() != this.ENGINEVERSION)
-			throw new JsonParseException("Unrecognised Engine version: " + this.ENGINEVERSION + " expected, got "
-					+ json.get("engineversion").getAsInt());
-		if (!json.has("contents"))
-			throw new JsonParseException("Empty contents");
+    private void parseJSONUnsafe(final String jsonString, final ILibrary lib) throws JsonParseException {
+        final JsonObject json = new JsonParser().parse(jsonString)
+            .getAsJsonObject();
 
-		if (json.has("soundroot")) {
-			this.soundRoot += json.get("soundroot").getAsString();
-		}
+        if (!json.get("type")
+            .getAsString()
+            .equals("library")) throw new JsonParseException("Invalid type: \"library\"");
+        if (json.get("engineversion")
+            .getAsInt() != this.ENGINEVERSION)
+            throw new JsonParseException(
+                "Unrecognised Engine version: " + this.ENGINEVERSION
+                    + " expected, got "
+                    + json.get("engineversion")
+                        .getAsInt());
+        if (!json.has("contents")) throw new JsonParseException("Empty contents");
 
-		this.default_volMin = 1f;
-		this.default_volMax = 1f;
-		this.default_pitchMin = 1f;
-		this.default_pitchMax = 1f;
+        if (json.has("soundroot")) {
+            this.soundRoot += json.get("soundroot")
+                .getAsString();
+        }
 
-		if (json.has("defaults")) {
-			final JsonObject defaults = json.getAsJsonObject("defaults");
-			if (defaults.has("vol_min")) {
-				this.default_volMin = processPitchOrVolume(defaults, "vol_min");
-			}
-			if (defaults.has("vol_max")) {
-				this.default_volMax = processPitchOrVolume(defaults, "vol_max");
-			}
-			if (defaults.has("pitch_min")) {
-				this.default_pitchMin = processPitchOrVolume(defaults, "pitch_min");
-			}
-			if (defaults.has("pitch_max")) {
-				this.default_pitchMax = processPitchOrVolume(defaults, "pitch_max");
-			}
-		}
+        this.default_volMin = 1f;
+        this.default_volMax = 1f;
+        this.default_pitchMin = 1f;
+        this.default_pitchMax = 1f;
 
-		final JsonObject contents = json.getAsJsonObject("contents");
-		for (final Entry<String, JsonElement> preAcoustics : contents.entrySet()) {
-			final String acousticsName = preAcoustics.getKey();
-			final JsonObject acousticsDefinition = preAcoustics.getValue().getAsJsonObject();
-			final EventSelectorAcoustics selector = new EventSelectorAcoustics(acousticsName);
-			parseSelector(selector, acousticsDefinition);
-			lib.addAcoustic(selector);
-		}
-	}
+        if (json.has("defaults")) {
+            final JsonObject defaults = json.getAsJsonObject("defaults");
+            if (defaults.has("vol_min")) {
+                this.default_volMin = processPitchOrVolume(defaults, "vol_min");
+            }
+            if (defaults.has("vol_max")) {
+                this.default_volMax = processPitchOrVolume(defaults, "vol_max");
+            }
+            if (defaults.has("pitch_min")) {
+                this.default_pitchMin = processPitchOrVolume(defaults, "pitch_min");
+            }
+            if (defaults.has("pitch_max")) {
+                this.default_pitchMax = processPitchOrVolume(defaults, "pitch_max");
+            }
+        }
 
-	private void parseSelector(final EventSelectorAcoustics selector, final JsonObject acousticsDefinition)
-			throws JsonParseException {
-		for (final EventType i : EventType.values()) {
-			final String eventName = i.jsonName();
-			if (acousticsDefinition.has(eventName)) {
-				final JsonElement unsolved = acousticsDefinition.get(eventName);
-				final IAcoustic acoustic = solveAcoustic(unsolved);
-				selector.setAcousticPair(i, acoustic);
-			}
-		}
-	}
+        final JsonObject contents = json.getAsJsonObject("contents");
+        for (final Entry<String, JsonElement> preAcoustics : contents.entrySet()) {
+            final String acousticsName = preAcoustics.getKey();
+            final JsonObject acousticsDefinition = preAcoustics.getValue()
+                .getAsJsonObject();
+            final EventSelectorAcoustics selector = new EventSelectorAcoustics(acousticsName);
+            parseSelector(selector, acousticsDefinition);
+            lib.addAcoustic(selector);
+        }
+    }
 
-	private IAcoustic solveAcoustic(final JsonElement unsolved) throws JsonParseException {
-		IAcoustic ret = null;
+    private void parseSelector(final EventSelectorAcoustics selector, final JsonObject acousticsDefinition)
+        throws JsonParseException {
+        for (final EventType i : EventType.values()) {
+            final String eventName = i.jsonName();
+            if (acousticsDefinition.has(eventName)) {
+                final JsonElement unsolved = acousticsDefinition.get(eventName);
+                final IAcoustic acoustic = solveAcoustic(unsolved);
+                selector.setAcousticPair(i, acoustic);
+            }
+        }
+    }
 
-		if (unsolved.isJsonObject()) {
-			ret = solveAcousticsCompound(unsolved.getAsJsonObject());
-		} else if (unsolved.isJsonPrimitive() && unsolved.getAsJsonPrimitive().isString()) { // Is a sound name
-			final BasicAcoustic a = new BasicAcoustic();
-			prepareDefaults(a);
-			setupSoundName(a, unsolved.getAsString());
-			ret = a;
-		}
+    private IAcoustic solveAcoustic(final JsonElement unsolved) throws JsonParseException {
+        IAcoustic ret = null;
 
-		if (ret == null)
-			throw new JsonParseException("Unresolved Json element: \r\n" + unsolved.toString());
-		return ret;
-	}
+        if (unsolved.isJsonObject()) {
+            ret = solveAcousticsCompound(unsolved.getAsJsonObject());
+        } else if (unsolved.isJsonPrimitive() && unsolved.getAsJsonPrimitive()
+            .isString()) { // Is a sound name
+                final BasicAcoustic a = new BasicAcoustic();
+                prepareDefaults(a);
+                setupSoundName(a, unsolved.getAsString());
+                ret = a;
+            }
 
-	private IAcoustic solveAcousticsCompound(final JsonObject unsolved) throws JsonParseException {
-		IAcoustic ret = null;
+        if (ret == null) throw new JsonParseException("Unresolved Json element: \r\n" + unsolved.toString());
+        return ret;
+    }
 
-		if (!unsolved.has("type") || unsolved.get("type").getAsString().equals("basic")) {
-			final BasicAcoustic a = new BasicAcoustic();
-			prepareDefaults(a);
-			setupClassics(a, unsolved);
-			ret = a;
-		} else {
-			final String type = unsolved.get("type").getAsString();
-			if (type.equals("simultaneous")) {
-				final List<IAcoustic> acoustics = new ArrayList<IAcoustic>();
-				final JsonArray sim = unsolved.getAsJsonArray("array");
-				final Iterator<JsonElement> iter = sim.iterator();
-				while (iter.hasNext()) {
-					final JsonElement subElement = iter.next();
-					acoustics.add(solveAcoustic(subElement));
-				}
+    private IAcoustic solveAcousticsCompound(final JsonObject unsolved) throws JsonParseException {
+        IAcoustic ret = null;
 
-				final SimultaneousAcoustic a = new SimultaneousAcoustic(acoustics);
-				ret = a;
-			} else if (type.equals("delayed")) {
-				final DelayedAcoustic a = new DelayedAcoustic();
-				prepareDefaults(a);
-				setupClassics(a, unsolved);
+        if (!unsolved.has("type") || unsolved.get("type")
+            .getAsString()
+            .equals("basic")) {
+            final BasicAcoustic a = new BasicAcoustic();
+            prepareDefaults(a);
+            setupClassics(a, unsolved);
+            ret = a;
+        } else {
+            final String type = unsolved.get("type")
+                .getAsString();
+            if (type.equals("simultaneous")) {
+                final List<IAcoustic> acoustics = new ArrayList<IAcoustic>();
+                final JsonArray sim = unsolved.getAsJsonArray("array");
+                final Iterator<JsonElement> iter = sim.iterator();
+                while (iter.hasNext()) {
+                    final JsonElement subElement = iter.next();
+                    acoustics.add(solveAcoustic(subElement));
+                }
 
-				if (unsolved.has("delay")) {
-					a.setDelayMin(unsolved.get("delay").getAsInt());
-					a.setDelayMax(unsolved.get("delay").getAsInt());
-				} else {
-					a.setDelayMin(unsolved.get("delay_min").getAsInt());
-					a.setDelayMax(unsolved.get("delay_max").getAsInt());
-				}
+                final SimultaneousAcoustic a = new SimultaneousAcoustic(acoustics);
+                ret = a;
+            } else if (type.equals("delayed")) {
+                final DelayedAcoustic a = new DelayedAcoustic();
+                prepareDefaults(a);
+                setupClassics(a, unsolved);
 
-				ret = a;
-			} else if (type.equals("probability")) {
-				final List<Integer> weights = new ArrayList<Integer>();
-				final List<IAcoustic> acoustics = new ArrayList<IAcoustic>();
+                if (unsolved.has("delay")) {
+                    a.setDelayMin(
+                        unsolved.get("delay")
+                            .getAsInt());
+                    a.setDelayMax(
+                        unsolved.get("delay")
+                            .getAsInt());
+                } else {
+                    a.setDelayMin(
+                        unsolved.get("delay_min")
+                            .getAsInt());
+                    a.setDelayMax(
+                        unsolved.get("delay_max")
+                            .getAsInt());
+                }
 
-				final JsonArray sim = unsolved.getAsJsonArray("array");
-				final Iterator<JsonElement> iter = sim.iterator();
-				while (iter.hasNext()) {
-					JsonElement subElement = iter.next();
-					weights.add(subElement.getAsInt());
+                ret = a;
+            } else if (type.equals("probability")) {
+                final List<Integer> weights = new ArrayList<Integer>();
+                final List<IAcoustic> acoustics = new ArrayList<IAcoustic>();
 
-					if (!iter.hasNext())
-						throw new JsonParseException("Probability has odd number of children!");
+                final JsonArray sim = unsolved.getAsJsonArray("array");
+                final Iterator<JsonElement> iter = sim.iterator();
+                while (iter.hasNext()) {
+                    JsonElement subElement = iter.next();
+                    weights.add(subElement.getAsInt());
 
-					subElement = iter.next();
-					acoustics.add(solveAcoustic(subElement));
-				}
+                    if (!iter.hasNext()) throw new JsonParseException("Probability has odd number of children!");
 
-				final ProbabilityWeightsAcoustic a = new ProbabilityWeightsAcoustic(acoustics, weights);
+                    subElement = iter.next();
+                    acoustics.add(solveAcoustic(subElement));
+                }
 
-				ret = a;
-			}
-		}
+                final ProbabilityWeightsAcoustic a = new ProbabilityWeightsAcoustic(acoustics, weights);
 
-		return ret;
-	}
+                ret = a;
+            }
+        }
 
-	private void prepareDefaults(final BasicAcoustic a) {
-		a.setVolMin(this.default_volMin);
-		a.setVolMax(this.default_volMax);
-		a.setPitchMin(this.default_pitchMin);
-		a.setPitchMax(this.default_pitchMax);
-	}
+        return ret;
+    }
 
-	private void setupSoundName(final BasicAcoustic a, final String soundName) {
-		if (soundName.charAt(0) != '@') {
-			a.setSoundName(Module.MOD_ID + ":" + this.soundRoot + soundName);
-		} else {
-			a.setSoundName(soundName.replace("@", ""));
-		}
-	}
+    private void prepareDefaults(final BasicAcoustic a) {
+        a.setVolMin(this.default_volMin);
+        a.setVolMax(this.default_volMax);
+        a.setPitchMin(this.default_pitchMin);
+        a.setPitchMax(this.default_pitchMax);
+    }
 
-	private void setupClassics(final BasicAcoustic a, final JsonObject solved) {
-		setupSoundName(a, solved.get("name").getAsString());
-		if (solved.has("vol_min")) {
-			a.setVolMin(processPitchOrVolume(solved, "vol_min"));
-		}
-		if (solved.has("vol_max")) {
-			a.setVolMax(processPitchOrVolume(solved, "vol_max"));
-		}
-		if (solved.has("pitch_min")) {
-			a.setPitchMin(processPitchOrVolume(solved, "pitch_min"));
-		}
-		if (solved.has("pitch_max")) {
-			a.setPitchMax(processPitchOrVolume(solved, "pitch_max"));
-		}
-	}
+    private void setupSoundName(final BasicAcoustic a, final String soundName) {
+        if (soundName.charAt(0) != '@') {
+            a.setSoundName(Module.MOD_ID + ":" + this.soundRoot + soundName);
+        } else {
+            a.setSoundName(soundName.replace("@", ""));
+        }
+    }
 
-	private float processPitchOrVolume(final JsonObject object, final String param) {
-		return object.get(param).getAsFloat() / this.DIVIDE;
-	}
+    private void setupClassics(final BasicAcoustic a, final JsonObject solved) {
+        setupSoundName(
+            a,
+            solved.get("name")
+                .getAsString());
+        if (solved.has("vol_min")) {
+            a.setVolMin(processPitchOrVolume(solved, "vol_min"));
+        }
+        if (solved.has("vol_max")) {
+            a.setVolMax(processPitchOrVolume(solved, "vol_max"));
+        }
+        if (solved.has("pitch_min")) {
+            a.setPitchMin(processPitchOrVolume(solved, "pitch_min"));
+        }
+        if (solved.has("pitch_max")) {
+            a.setPitchMax(processPitchOrVolume(solved, "pitch_max"));
+        }
+    }
+
+    private float processPitchOrVolume(final JsonObject object, final String param) {
+        return object.get(param)
+            .getAsFloat() / this.DIVIDE;
+    }
 }

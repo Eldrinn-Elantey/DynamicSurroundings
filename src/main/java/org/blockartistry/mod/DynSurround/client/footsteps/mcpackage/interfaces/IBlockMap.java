@@ -1,18 +1,14 @@
 /*
  * This file is part of Dynamic Surroundings, licensed under the MIT License (MIT).
- *
  * Copyright (c) OreCruncher
- *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
- *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -26,28 +22,29 @@ package org.blockartistry.mod.DynSurround.client.footsteps.mcpackage.interfaces;
 
 import java.util.List;
 
+import net.minecraft.block.Block;
+
 import org.blockartistry.mod.DynSurround.client.footsteps.mcpackage.implem.Substrate;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.minecraft.block.Block;
 
 @SideOnly(Side.CLIENT)
 public interface IBlockMap extends IRegistration {
 
-	/**
-	 * This will return null if the block is not defined, and NOT_EMITTER if the
-	 * block is a non-emitting block, meaning block resolution must continue on its
-	 * neighbours.
-	 */
-	public String getBlockMap(final Block block, final int meta);
+    /**
+     * This will return null if the block is not defined, and NOT_EMITTER if the
+     * block is a non-emitting block, meaning block resolution must continue on its
+     * neighbours.
+     */
+    public String getBlockMap(final Block block, final int meta);
 
-	/**
-	 * This will return null if the substrate does not resolve in the selected
-	 * carpet.
-	 */
-	public String getBlockMapSubstrate(final Block block, final int meta, final Substrate substrate);
+    /**
+     * This will return null if the substrate does not resolve in the selected
+     * carpet.
+     */
+    public String getBlockMapSubstrate(final Block block, final int meta, final Substrate substrate);
 
-	public void collectData(final Block block, final int meta, final List<String> data);
+    public void collectData(final Block block, final int meta, final List<String> data);
 
 }
