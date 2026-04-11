@@ -1,10 +1,10 @@
 [
 {
-  "modid": "dsurround",
-  "name": "Dynamic Surroundings",
+  "modid": "${modId}",
+  "name": "${modName}",
   "description": "Improving Minecraft's sight and sound experience",
-  "version": "$version",
-  "mcversion": "$mcversion",
+  "version": "${modVersion}",
+  "mcversion": "${minecraftVersion}",
   "url": "https://github.com/OreCruncher/BetterRain/wiki",
   "updateUrl": "",
   "authorList": ["OreCruncher"],
