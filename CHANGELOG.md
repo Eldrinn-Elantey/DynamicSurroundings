@@ -1,3 +1,11 @@
+### DynamicSurroundings-1.7.10-1.0.7.1
+**Changes**
+* Change potion HUD layout from vertically stacked to horizontal
+
+### DynamicSurroundings-1.7.10-1.0.7.0
+**Changes**
+* Migration to GTNH build system
+
 ### DynamicSurroundings-1.7.10-1.0.6.4
 **Fixes**
 * Added defensive code to protect against bad SoundType entries.

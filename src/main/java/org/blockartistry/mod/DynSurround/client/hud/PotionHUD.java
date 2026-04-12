@@ -66,8 +66,8 @@ public class PotionHUD extends Gui implements IGuiOverlay {
         final FontRenderer font = mc.fontRenderer;
         final EntityPlayer player = Minecraft.getMinecraft().thePlayer;
 
-        final int guiLeft = 2;
-        int guiTop = 2;
+        int guiLeft = 2;
+        final int guiTop = 2;
 
         @SuppressWarnings("unchecked")
         final Collection<PotionEffect> collection = player.getActivePotionEffects();
@@ -79,13 +79,10 @@ public class PotionHUD extends Gui implements IGuiOverlay {
             GL11.glDisable(GL11.GL_LIGHTING);
             GL11.glTranslatef(GUILEFT, GUITOP, 0.0F);
             GL11.glScalef(SCALE, SCALE, SCALE);
-            int k = 33;
 
-            if (collection.size() > 7) {
-                k = 198 / (collection.size() - 1);
-            }
+            final int elementWidth = 120;
 
-            for (final Iterator<PotionEffect> iterator = collection.iterator(); iterator.hasNext(); guiTop += k) {
+            for (final Iterator<PotionEffect> iterator = collection.iterator(); iterator.hasNext(); guiLeft += elementWidth) {
                 final PotionEffect potioneffect = iterator.next();
                 final int potionId = potioneffect.getPotionID();
                 if (potionId < 0 || potionId >= Potion.potionTypes.length) continue;
