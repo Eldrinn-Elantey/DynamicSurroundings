@@ -7,7 +7,7 @@
   "mcversion": "${minecraftVersion}",
   "url": "https://github.com/OreCruncher/BetterRain/wiki",
   "updateUrl": "",
-  "authorList": ["OreCruncher"],
+  "authorList": ["OreCruncher, Eldrinn-Elantey"],
   "credits": "Wirsbo for BetterRain; MrRube for Aurora Rubealis; Hurricaaane for Presence Footsteps",
   "logoFile": "assets/dsurround/textures/logo.png",
   "screenshots": [],

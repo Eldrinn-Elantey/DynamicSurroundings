@@ -30,7 +30,9 @@ import org.blockartistry.mod.DynSurround.ModOptions;
 import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 
 @IFMLLoadingPlugin.MCVersion("1.7.10")
-@IFMLLoadingPlugin.TransformerExclusions({ "org.blockartistry.mod.DynSurround.asm." })
+@IFMLLoadingPlugin.TransformerExclusions({ "org.blockartistry.mod.DynSurround.asm.",
+    "org.blockartistry.mod.DynSurround.ModOptions", "org.blockartistry.mod.DynSurround.ModLog",
+    "org.blockartistry.mod.DynSurround.util." })
 @IFMLLoadingPlugin.SortingIndex(10001)
 @IFMLLoadingPlugin.Name("dsurroundcore")
 public class TransformLoader implements IFMLLoadingPlugin {
