@@ -24,7 +24,6 @@ import net.minecraft.command.ICommandManager;
 import net.minecraft.command.ServerCommandManager;
 import net.minecraft.server.MinecraftServer;
 
-import org.blockartistry.mod.DynSurround.VersionCheck;
 import org.blockartistry.mod.DynSurround.client.DamageEffectHandler;
 import org.blockartistry.mod.DynSurround.client.waila.WailaHandler;
 import org.blockartistry.mod.DynSurround.commands.CommandRain;
@@ -43,7 +42,6 @@ public class Proxy {
     public void preInit(final FMLPreInitializationEvent event) {
         // Register early to give the background process a good amount
         // of seed to get the mod version data
-        VersionCheck.register();
     }
 
     public void init(final FMLInitializationEvent event) {
