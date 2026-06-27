@@ -51,7 +51,7 @@ public class ResourceURLConnection extends URLConnection {
     public InputStream getInputStream() throws IOException {
         final InputStream stream = Minecraft.getMinecraft()
             .getResourceManager()
-            .getResource(this.resource)
+            .getResource(SoundCache.actualResource(this.resource))
             .getInputStream();
         return new SoundInputStream(stream);
     }
